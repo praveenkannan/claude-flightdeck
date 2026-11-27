@@ -21,6 +21,12 @@
   ],
   "types": "./types/index.d.ts",
   "userConfig": {
+    "paneTitle": {
+      "title": "Pane title",
+      "description": "Name shown on the pane's title bar and header",
+      "type": "string",
+      "default": "Flightdeck"
+    },
     "architectPattern": {
       "title": "Architect pattern",
       "description": "Regular expression (case-insensitive) for the agent types and server tools that count as the on-call architect, e.g. advisor|architect|reviewer",

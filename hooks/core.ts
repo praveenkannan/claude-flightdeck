@@ -102,6 +102,7 @@ const PANELS: readonly Panel[] = ['main', 'architect', 'gate', 'agents', 'loops'
 
 export type Config = {
   architect: RegExp
+  paneTitle: string
   architectLabel: string
   gateLabel: string
   panels: Panel[]
@@ -137,6 +138,7 @@ export const parseConfig = (o: Readonly<Record<string, unknown>>): Config => {
   const cols = typeof o.paneColumns === 'number' && Number.isFinite(o.paneColumns) ? Math.round(o.paneColumns) : 66
   return {
     architect: safeRegExp(str('architectPattern', ''), 'advisor|architect'),
+    paneTitle: shorten(str('paneTitle', 'Flightdeck'), 24) || 'Flightdeck',
     architectLabel: str('architectLabel', 'ARCHITECT'),
     gateLabel: str('gateLabel', 'GATE'),
     panels: panels.length > 0 ? [...new Set(panels)] : [...PANELS],

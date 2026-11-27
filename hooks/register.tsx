@@ -80,7 +80,6 @@ import {
 import type { Config, Panel } from './core'
 
 const PANE = 'flightdeck'
-const TITLE = 'Flightdeck'
 
 
 // ---------------------------------------------------------------- state
@@ -211,7 +210,7 @@ async function isArchitectType($: EngineInterface, cfg: Config, type: string) {
 
 async function openPane($: EngineInterface, cfg: Config) {
   // columns apply when docked beside the transcript, rows when seated inline above the prompt.
-  return $.ui.open({ id: PANE, title: TITLE, columns: cfg.paneColumns, rows: 8 })
+  return $.ui.open({ id: PANE, title: cfg.paneTitle, columns: cfg.paneColumns, rows: 8 })
 }
 
 async function resetAll($: EngineInterface) {
@@ -304,23 +303,23 @@ export const register: Register = (on, options) => {
     const [verb = 'open', arg = ''] = e.args.trim().split(/\s+/)
     if (verb === 'close') {
       await $.ui.close({ id: PANE })
-      return { text: 'Flightdeck closed.' }
+      return { text: `${cfg.paneTitle} closed.` }
     }
     if (verb === 'reset') {
       await resetAll($)
       await refreshStatus($, cfg)
-      return { text: 'Flightdeck reset.' }
+      return { text: `${cfg.paneTitle} reset.` }
     }
     if (verb === 'layout') {
       const layout: Layout | null = arg === 'compact' || arg === 'wide' || arg === 'auto' || arg === 'mini' ? arg : null
       if (!layout) return { text: 'Usage: /flightdeck layout auto|compact|wide|mini' }
       await update($, view, v => ({ ...normalize(DEFAULT_VIEW, v), layout }))
       const opened = await openPane($, cfg)
-      return { text: opened.isPlaced ? `Flightdeck layout: ${layout}.` : `Layout set to ${layout}; the pane is not shown yet: ${opened.reason}` }
+      return { text: opened.isPlaced ? `${cfg.paneTitle} layout: ${layout}.` : `Layout set to ${layout}; the pane is not shown yet: ${opened.reason}` }
     }
     const opened = await openPane($, cfg)
-    if (!opened.isPlaced) return { text: `Flightdeck is not shown yet: ${opened.reason}` }
-    return { text: 'Flightdeck opened. Focus it with ctrl+x tab; 1-6 expand cards, f/s/o open the gate rows.' }
+    if (!opened.isPlaced) return { text: `${cfg.paneTitle} is not shown yet: ${opened.reason}` }
+    return { text: `${cfg.paneTitle} opened. Focus it with ctrl+x tab; 1-6 expand cards, f/s/o open the gate rows.` }
   })
 
   on('classic.UserPromptSubmit', async ($, e, next) => {
@@ -1379,7 +1378,7 @@ export const register: Register = (on, options) => {
         {/* Below 40 columns the frame's own title names the pane, so the header starts at the model. */}
         {line(
           [
-            W >= 40 ? { spans: [{ text: 'FLIGHTDECK', bold: true }, { text: ' ·', color: C.dim, bold: true }] } : null,
+            W >= 40 ? { spans: [{ text: shorten(cfg.paneTitle.toUpperCase(), 16), bold: true }, { text: ' ·', color: C.dim, bold: true }] } : null,
             { spans: [{ text: modelName.toUpperCase(), color: C.main, bold: true }, { text: m.isRunning ? ' WORKS' : ' IDLE', bold: true }] },
             showArchitect
               ? {
@@ -1414,7 +1413,7 @@ export const register: Register = (on, options) => {
     const { Box, Text } = $.ui.resolve(e)
     return (
       <Box flexDirection="column" width={Math.max(20, e.props.bodyColumns)}>
-        <Text bold>FLIGHTDECK</Text>
+        <Text bold>{shorten(cfg.paneTitle.toUpperCase(), 16)}</Text>
         <Text color={C.warn} wrap="wrap">{`draw failed (${next.error.kind}): ${next.error.message ?? 'no message'}`}</Text>
       </Box>
     )

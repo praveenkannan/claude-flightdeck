@@ -130,6 +130,7 @@ In `/config`, or under `pluginConfigs[<id>].options` in your user `settings.json
 
 | Option | Default | Meaning |
 | --- | --- | --- |
+| `paneTitle` | `Flightdeck` | the pane's name on its title bar and header (header capped at 16 characters) |
 | `architectPattern` | `advisor\|architect` | case-insensitive regex for agent types and server tools that count as the architect |
 | `matchDescriptions` | `false` | also match agent descriptions, not just type names |
 | `architectLabel` | `ARCHITECT` | the architect's name in the pane |

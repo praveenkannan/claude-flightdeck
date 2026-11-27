@@ -219,6 +219,11 @@ test('config is read leniently: bad values fall back to defaults', () => {
   expect([c.maxCards, c.layout, c.motion]).toEqual([6, 'auto', false])
   expect([46.4, 12, Number.NaN, '90'].map(n => parseConfig({ paneColumns: n }).paneColumns)).toEqual([46, 40, 66, 66])
   expect(c.panels).toEqual(['log', 'gate'])
+  expect(d.paneTitle).toBe('Flightdeck')
+  expect(parseConfig({ paneTitle: 'Maestro' }).paneTitle).toBe('Maestro')
+  expect(parseConfig({ paneTitle: ' \u001b[31m ' }).paneTitle).toBe('[31m') // control bytes stripped
+  expect(parseConfig({ paneTitle: '   ' }).paneTitle).toBe('Flightdeck')
+  expect(parseConfig({ paneTitle: 'x'.repeat(40) }).paneTitle).toHaveLength(24)
 })
 
 test('state saved under an older shape still reads', () => {

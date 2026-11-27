@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New option `paneTitle` renames the pane: its title bar, the bold header inside it, and the `/flightdeck` replies. Defaults to `Flightdeck`; control bytes are stripped and the name is capped at 24 characters (16 in the header, so narrow panes don't spill).
+
 ## 0.6.2
 
 - The panel below the agents, the turn receipt, keeps its connector when the agents draw as swimlanes or a card is expanded below them, rather than sitting flush against them. Stacked cards still lead into it with their own merge rail. ([#32](https://github.com/scasella/claude-flightdeck/pull/32), thanks @prabhuSub)
